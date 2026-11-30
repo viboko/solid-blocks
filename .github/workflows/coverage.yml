@@ -1,0 +1,47 @@
+name: Coverage
+
+# Measures unit test coverage on the PR and on its base commit, and hands the
+# comparison to coverage-publish.yml, which posts it as a PR comment. For
+# information only: it isn't a required check, and has no thresholds to fail.
+# The work is in solid-accord's coverage actions, which solid-accord uses the same way.
+#
+# This half runs the PR's own code, so it gets a read-only token and only ever
+# uploads artifacts. Anything that needs write access is in coverage-publish.yml.
+on:
+  pull_request:
+    paths:
+      - "src/**"
+      - "test/**"
+      - "package.json"
+      - "package-lock.json"
+      - "vitest.config.ts"
+      - ".github/workflows/coverage.yml"
+
+permissions:
+  contents: read
+
+# A new push to the same PR supersedes an in-flight run.
+concurrency:
+  group: coverage-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
+        with:
+          version: 2026.9.7
+          install_args: node
+      - uses: viboko/solid-accord/.github/actions/coverage-measure@87b894a87dc1e4e2945b9e5725ff09165df6d777 # main
+        with:
+          command: |
+            npm ci
+            npm run coverage
+          lcov: coverage/lcov.info
+          html: coverage
+          title: Unit test coverage

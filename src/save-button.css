@@ -1,0 +1,58 @@
+/*
+ * The Save button's look, from @viboko/solid-save-button, drawn to suit the editor's menu bar: a pill in white at 15% on
+ * the plum bar, with a seam between its halves, in the bar's own font, size, weight and dropdown caret. Its panel is
+ * plum like the bar's menus, with rounded corners, a little below the bar. Once a Pod is connected, the right half is
+ * Solid's purple on lavender, the colour that means Solid wherever the button is used. The button's own rules start
+ * from `.solid-save-button`, so these set its custom properties on #save-button, which outweighs it.
+ */
+
+@import '@viboko/solid-save-button/style.css';
+
+#save-button {
+    /* The menu bar's plum, which the theme sets on the bar, so the button is inside it */
+    --plum: var(--scratch-gui-looks-secondary, #2b2340);
+
+    /* Text, as in the menu bar and its menus */
+    --ssb-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --ssb-font-size: 0.75rem;
+    --ssb-panel-font-size: 0.75rem;
+    --ssb-font-weight: bold;
+    --ssb-icon-size: 1.25rem;
+
+    /* A pill as tall as the bar's other buttons, with a seam between its halves */
+    --ssb-height: 2rem;
+    --ssb-radius: 8px;
+    --ssb-border: none;
+    --ssb-divider: 1px solid rgb(0 0 0 / 0.15);
+    --ssb-background: rgb(255 255 255 / 0.15);
+    --ssb-hover: rgb(255 255 255 / 0.15);
+    --ssb-where-hover: rgb(255 255 255 / 0.15);
+    --ssb-sweep: rgb(255 255 255 / 0.14);
+    /* The editor's own dropdown caret (dropdown-caret.svg), at its size in the bar */
+    --ssb-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5'%3E%3Cpath d='M4 5c-.27 0-.55-.1-.76-.31L.31 1.81C-.1 1.39-.1.72.31.31.73-.1 7.27-.1 7.69.31c.42.41.42 1.08 0 1.5L4.76 4.69C4.55 4.9 4.28 5 4 5'/%3E%3C/svg%3E");
+    --ssb-chevron-size: 0.5rem;
+    --ssb-chevron-gap: 0.5rem;
+
+    /* White on plum, on the button and in the panel */
+    --ssb-paper: var(--plum);
+    --ssb-ink: #ffffff;
+    --ssb-muted: rgb(255 255 255 / 0.75);
+    --ssb-surface: rgb(0 0 0 / 0.2);
+    --ssb-line: rgb(255 255 255 / 0.25);
+    --ssb-outline: #ffffff;
+    --ssb-local: #ffffff;
+    --ssb-local-soft: transparent;
+    --ssb-button: #ffffff;
+    --ssb-button-text: var(--plum);
+    /* The right half keeps Solid's purple on lavender, the default; text in the panel needs a lighter purple on plum */
+    --ssb-panel-pod: #c3b1ff;
+    --ssb-shadow: 0 8px 8px 0 rgb(0 0 0 / 0.15);
+
+    /* The panel: the pill is 1rem shorter than the bar, so 0.5rem takes the panel to the bar's edge, and 0.5rem more
+       leaves a gap below it */
+    --ssb-panel-offset: 1rem;
+    --ssb-panel-radius: 8px;
+
+    /* The menu bar's own text never wraps, which the panel's must */
+    white-space: normal;
+}

@@ -1,0 +1,15 @@
+{
+  "name": "solid-blocks-lint",
+  "private": true,
+  "description": "The lint tools that are npm packages: ESLint, which checks the syntax of the doc comments, with the TSDoc rule, and that each has a blank line before it, and markdownlint, which checks the Markdown. They have their own package because ESLint's TypeScript parser needs TypeScript 6, and the app uses 7",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "devDependencies": {
+    "@stylistic/eslint-plugin": "^6.0.1",
+    "@typescript-eslint/parser": "^8.73.0",
+    "eslint": "^10.15.0",
+    "eslint-plugin-tsdoc": "^0.5.4",
+    "markdownlint-cli2": "^0.24.2",
+    "typescript": "~6.0.3"
+  }
+}

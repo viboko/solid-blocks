@@ -1,0 +1,26 @@
+node_modules/
+.DS_Store
+
+# The local Solid server's data (`just css-up`)
+/.css-data-dev
+
+# Claude Code local/session state; .claude/launch.json is tracked
+.claude/settings.local.json
+
+# The end-to-end tests' throwaway Solid server data, and Playwright's output
+/.css-data-e2e
+/test-results
+/playwright-report
+
+# What `just demo` makes, which is published on the satchel-blog site rather than kept here, and the demos' throwaway
+# Solid server data
+/demo/output/
+
+# What `just screenshots` makes, which is published on the satchel-blog site rather than kept here
+/screenshots/output/
+
+# What `just build` makes
+/dist/
+
+# What `just coverage` makes
+/coverage/

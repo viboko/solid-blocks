@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "css",
+      "runtimeExecutable": "just",
+      "runtimeArgs": ["css-up"],
+      "port": 3000
+    },
+    {
+      "name": "solid-blocks",
+      "runtimeExecutable": "just",
+      "runtimeArgs": ["dev"],
+      "port": 8601
+    }
+  ]
+}

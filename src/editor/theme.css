@@ -1,0 +1,26 @@
+/*
+ * Solid Blocks' look for the editor: deep plum in place of Scratch's purple, with the Solid Blocks icon in the menu bar.
+ *
+ * The editor reads each of its colours from a custom property named after it, falling back to its own. The menu bar,
+ * and the highlights, buttons and icons all over the editor, are drawn in `looks-secondary`. It's set on :root because
+ * the editor's modals render outside its element. Deep plum is the icon's cement colour, so the cement between its
+ * cubes disappears into the bar.
+ */
+
+:root {
+    --scratch-gui-looks-secondary: #2b2340;
+}
+
+/* The icon, at the size it was drawn for in the menu bar, in place of Scratch's logo */
+#logo_img {
+    height: 34px;
+}
+
+/*
+ * The place for the app's Save button, with its right-hand edge in line with the stage's and the sprite pane's, 0.5rem
+ * in from the window's edge. Like every item in its group of the bar, it otherwise has 1rem of margin and padding there.
+ */
+[class*="menu-bar_account-info-group_"] > [class*="menu-bar_menu-bar-item_"]:has(#save-button) {
+    margin-right: 0;
+    padding-right: 0.5rem;
+}

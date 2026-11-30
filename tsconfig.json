@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM"],
+    "types": ["node", "vite/client"],
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "skipLibCheck": true,
+    "paths": {
+      "@scratch/scratch-gui/standalone": ["./node_modules/scratch-editor-hooks-bundle/types/index-standalone.d.ts"]
+    }
+  },
+  "include": ["src", "test", "e2e", "demo", "screenshots", "docs", "vite.config.ts", "vitest.config.ts", "playwright.config.ts"]
+}

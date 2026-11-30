@@ -1,0 +1,121 @@
+# The files and folders allowed in this repo, checked by flint
+# (https://github.com/viboko/flint) as part of `just lint`. A new kind of file
+# goes in here in the same PR that adds it.
+
+# The app: the page, and the code Vite serves in it
+!index.html
+!src/
+    !main.ts
+    {{ file|kebab }}.ts
+    {{ file|kebab }}.test.ts    # unit tests sit beside the code
+    {{ file|kebab }}.css
+    assets/
+        apple-touch-icon.png
+        favicon.ico
+        icon-192.png            # Android's, which the web manifest names
+        icon-512.png
+        icon-maskable-512.png
+    editor/
+        {{ file|kebab }}.ts
+        {{ file|kebab }}.test.ts
+        {{ file|kebab }}.css
+        assets/
+            {{ name|kebab }}.svg
+        backdrops/
+            *.png               # named by its MD5 hash, as the editor names its files
+        sprites/
+            {{ sprite|kebab }}/     # an unzipped .sprite3
+                !sprite.json
+                *.svg
+                *.png
+
+# The unit tests' stand-ins
+test/
+    {{ file|kebab }}.ts
+
+# The end-to-end tests
+e2e/
+    lib/
+        {{ file|kebab }}.ts
+    tests/
+        {{ file|kebab }}.spec.ts
+
+# The narrated demos, one folder each, and what they share
+demo/
+    playwright.config.ts
+    {{ file|kebab }}.ts
+    narrate.py
+    splash.html
+    {{ demo|kebab }}/            # not required, since output/ matches too
+        captions.ts
+        {{ demo|kebab }}.spec.ts
+    output/**                   # `just demo`'s output; gitignored
+
+# The screenshots for the satchel-blog site
+screenshots/
+    playwright.config.ts
+    {{ file|kebab }}.spec.ts
+    {{ file|kebab }}.sh         # turns a spec's pictures into images for a post
+    output/**                   # `just screenshots`'s output; gitignored
+
+# Projects the tests and demos load
+assets/
+    {{ name|kebab }}.sb3
+
+# npm
+!package.json
+!package-lock.json
+node_modules/**                 # gitignored
+
+# The npm lint tools, ESLint and markdownlint, with their own package and
+# lockfile, since ESLint's TypeScript parser needs TypeScript 6
+lint/
+    !package.json
+    !package-lock.json
+    !eslint.config.js
+    node_modules/**             # gitignored
+
+# Config
+!tsconfig.json
+!vite.config.ts
+vitest.config.ts
+playwright.config.ts
+
+# Docs and project metadata
+!README.md
+!LICENSE
+CONTRIBUTING.md
+SECURITY.md
+
+# Tooling and CI
+!justfile
+!mise.toml                      # pinned lint tools
+!mise.lock
+!biome.jsonc
+!.markdownlint-cli2.yaml
+!ruff.toml
+.gitignore
+.github/
+    zizmor.yml
+    dependabot.yml
+    workflows/
+        {{ name|kebab }}.yml
+
+# What the tools make; all gitignored
+dist/**                         # `just build`
+coverage/**                     # `just coverage`
+test-results/**                 # Playwright
+playwright-report/**            # Playwright
+.css-data-dev/**                # `just css-up`'s Solid server
+.css-data-e2e/**                # the end-to-end tests' Solid server
+**/.DS_Store                    # macOS, in any folder
+
+# Agent config
+CLAUDE.md
+.claude/
+    settings.json
+    settings.local.json         # personal; gitignored
+    launch.json
+
+# Version control
+.git/**

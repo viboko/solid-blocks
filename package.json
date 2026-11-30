@@ -1,0 +1,37 @@
+{
+  "name": "solid-blocks",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A block-based coding editor, built on Scratch's open-source editor, that saves to the child's own Solid Pod",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/viboko/solid-blocks.git"
+  },
+  "dependencies": {
+    "@viboko/solid-accord-browser": "0.1.0",
+    "@viboko/solid-accord-core": "0.1.0",
+    "@viboko/solid-save-button": "0.1.0",
+    "scratch-editor-hooks-bundle": "https://github.com/viboko/scratch-editor/releases/download/v15.3.0-satchel.1/scratch-editor-hooks-bundle-15.3.0-satchel.1.tgz"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@scratch/scratch-storage": "15.3.0",
+    "@types/node": "^26.6.6",
+    "@viboko/solid-accord-vocabulary": "0.1.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.0.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.0"
+  },
+  "scripts": {
+    "dev": "vite --force",
+    "build": "vite build",
+    "typecheck": "tsc",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "coverage": "vitest run --coverage"
+  }
+}

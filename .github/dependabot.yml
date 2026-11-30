@@ -1,0 +1,41 @@
+# Dependabot's config: a weekly PR for each dependency with a newer version.
+# Security updates for known vulnerabilities come as well, whenever they're
+# needed, once they're turned on in the repository's settings.
+#
+# A new version waits a week before Dependabot proposes it, so that a
+# compromised release has time to be noticed and pulled first.
+#
+# Dependabot doesn't read mise.toml, so the lint tools pinned there are bumped
+# by hand (then `mise lock`).
+
+version: 2
+updates:
+  # The app, including solid-accord's packages. The editor's bundle is a URL
+  # to a release of the fork, which Dependabot doesn't follow, so it's bumped
+  # by hand.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+
+  # ESLint, which has a lockfile of its own. typescript-eslint supports a range
+  # of TypeScript versions, so a new major version of TypeScript waits until it
+  # supports it, and is bumped by hand then.
+  - package-ecosystem: npm
+    directory: /lint
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    ignore:
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7

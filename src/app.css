@@ -1,0 +1,15 @@
+html,
+body,
+#app {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+
+    /* The editor scrolls below this size */
+    min-width: 1024px;
+    min-height: 640px;
+}
+
+* {
+    box-sizing: border-box;
+}

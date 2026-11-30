@@ -1,0 +1,53 @@
+name: Deploy
+
+# Builds the app and deploys it to GitHub Pages, at solid-blocks.viboko.dev, on
+# a version tag such as v0.1.0. The app's own version says what's deployed, so
+# a deploy is a release: bump the version, tag it, and push the tag.
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+# One deployment at a time, and one that's started finishes.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # No cache, which other workflows could write to, in what gets deployed
+      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
+        with:
+          version: 2026.9.7
+          install_args: node
+          cache: false
+      - run: npm ci
+      # With its Client ID Document for https://solid-blocks.viboko.dev, the
+      # default SITE_URL.
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
