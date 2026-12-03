@@ -149,6 +149,8 @@ are on too. It doesn't follow the editor bundle's URL, so a new release of the b
 
 `just build` builds the app into `dist/`, with its Client ID Document, `solid-client-id.jsonld`, for the address it's
 deployed at: `https://solid-blocks.viboko.dev` unless `SITE_URL` says otherwise, as a staging build's does.
+It also writes `licences.md`, with the licences of the npm packages in the build. The editor's bundle brings its own
+notices, in the `.LICENSE.txt` files beside its scripts.
 
 The [Deploy](.github/workflows/deploy.yml) workflow builds it the same way and deploys it to GitHub Pages, on a version
 tag such as `v0.1.0`. The app's version in `package.json` says what's deployed, so bump it, tag the commit, and push

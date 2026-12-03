@@ -68,6 +68,11 @@ export default defineConfig({
     }), webManifest()],
     // The editor's bundle loads its workers, chunks and media from the root of the site
     publicDir: scratchGuiDist,
+    build: {
+        // The licences of the npm packages in the build, which minifying strips from the JavaScript. The editor's
+        // bundle brings its own, beside it
+        license: {fileName: 'licences.md'}
+    },
     resolve: {
         alias: {
             '@scratch/scratch-gui/standalone': `${scratchGuiDist}/scratch-gui-standalone.js`
