@@ -17,7 +17,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",
-    "@scratch/scratch-storage": "15.4.0",
+    "@scratch/scratch-storage": "16.1.0",
     "@types/node": "^26.6.12",
     "@viboko/solid-accord-vocabulary": "0.1.0",
     "@vitest/coverage-v8": "^5.1.2",
