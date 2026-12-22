@@ -16,7 +16,7 @@
     "scratch-editor-hooks-bundle": "https://github.com/viboko/scratch-editor/releases/download/v15.3.0-satchel.1/scratch-editor-hooks-bundle-15.3.0-satchel.1.tgz"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.2",
+    "@playwright/test": "^1.66.0",
     "@scratch/scratch-storage": "15.4.0",
     "@types/node": "^26.6.12",
     "@viboko/solid-accord-vocabulary": "0.1.0",
