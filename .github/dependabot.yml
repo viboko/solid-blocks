@@ -1,41 +1,72 @@
-# Dependabot's config: a weekly PR for each dependency with a newer version.
-# Security updates for known vulnerabilities come as well, whenever they're
-# needed, once they're turned on in the repository's settings.
+# This file is generated, so that Dependabot works the same way across viboko's repos: a change made
+# only here is overwritten.
 #
-# A new version waits a week before Dependabot proposes it, so that a
-# compromised release has time to be noticed and pulled first.
+# Dependabot proposes a newer version of a dependency once a week. Patch and minor updates come
+# together in one pull request for each block below, and each major update in a pull request of its
+# own. A new version waits 7 days before it's proposed, so that a compromised release has time to be
+# noticed and pulled first. Security updates come whenever they're needed, without the wait, once
+# they're turned on in the repo's settings.
 #
-# Dependabot doesn't read mise.toml, so the lint tools pinned there are bumped
-# by hand (then `mise lock`).
+# Dependabot doesn't read mise.toml, so the tools pinned there are bumped by hand (then `mise
+# lock`).
 
 version: 2
 updates:
-  # The app, including solid-accord's packages. The editor's bundle is a URL
-  # to a release of the fork, which Dependabot doesn't follow, so it's bumped
-  # by hand.
+  # The app, including Solid Accord's packages. The editor's bundle is a URL to a release of the
+  # fork, which Dependabot doesn't follow, so it's bumped by hand.
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
+      day: monday
+      time: "02:00"
+      timezone: Europe/London
     cooldown:
       default-days: 7
+    ignore:
+      # It has to stay at the version inside the editor's bundle, so it's bumped by hand with the
+      # bundle.
+      - dependency-name: "@scratch/scratch-storage"
+    groups:
+      # Patch and minor updates, in one pull request.
+      patch-and-minor:
+        patterns: ["*"]
+        update-types: [patch, minor]
 
-  # ESLint, which has a lockfile of its own. typescript-eslint supports a range
-  # of TypeScript versions, so a new major version of TypeScript waits until it
-  # supports it, and is bumped by hand then.
+  # ESLint, which has a lockfile of its own. lint/package.json overrides minimatch and katex with
+  # versions that fix security advisories, which eslint-plugin-tsdoc and markdownlint's math
+  # extension don't allow yet. Drop each override once they do.
   - package-ecosystem: npm
     directory: /lint
     schedule:
       interval: weekly
+      day: monday
+      time: "02:00"
+      timezone: Europe/London
     cooldown:
       default-days: 7
     ignore:
+      # typescript-eslint supports a range of TypeScript versions, so a new major version of
+      # TypeScript waits until it supports it, and is bumped by hand then.
       - dependency-name: typescript
-        update-types: [version-update:semver-major]
+        update-types: ["version-update:semver-major"]
+    groups:
+      # Patch and minor updates, in one pull request.
+      patch-and-minor:
+        patterns: ["*"]
+        update-types: [patch, minor]
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+      day: monday
+      time: "02:00"
+      timezone: Europe/London
     cooldown:
       default-days: 7
+    groups:
+      # Patch and minor updates, in one pull request.
+      patch-and-minor:
+        patterns: ["*"]
+        update-types: [patch, minor]
